@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project conventions
+- Keep authentication on the generated Lovable Auth client/server; hosted pages own email and password entry so credentials are never handled by application UI.
+- Read the token-free session at the root and guard the pathless authenticated layout before rendering; private handlers must independently verify a session.
+- Keep the product authentication-only: no custom data tables, RPCs, or application-data queries; future flight data belongs in AWS services.
+- Use PascalCase for new React component modules outside the file-based routes; route filenames follow TanStack conventions.
+- Keep theme colors and visual treatments in src/styles.css with semantic tokens so the dark brand remains consistent.

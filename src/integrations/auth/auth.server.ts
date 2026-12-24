@@ -2,7 +2,7 @@
 // only re-created when deleted.
 import { createAuthServer, type AuthServer } from "@lovable.dev/lovable-auth-js/server";
 
-import { AUTH_SETUP } from "@/integrations/auth/setup";
+import { AUTH_SETUP } from "./setup";
 
 let instance: AuthServer | null = null;
 

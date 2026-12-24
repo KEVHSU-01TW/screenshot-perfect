@@ -31,7 +31,7 @@ use the editor.
 
 ## Project conventions
 - Keep authentication on the generated Lovable Auth client/server; hosted pages own email and password entry so credentials are never handled by application UI.
-- Read the token-free session at the root and guard the pathless authenticated layout before rendering; private handlers must independently verify a session.
+- The app is a static SPA with no server-rendered session: `useSession()` resolves client-side, and `<RequireAuth>` (src/components/RequireAuth.tsx) guards `/app` by redirecting once `isPending` is false and no session is present. The one server-side piece is the `/api/auth/*` Vercel Edge Function (api/auth/[[...slug]].ts); any handler on it must independently verify the request's own session.
 - Keep the product authentication-only: no custom data tables, RPCs, or application-data queries; future flight data belongs in AWS services.
-- Use PascalCase for new React component modules outside the file-based routes; route filenames follow TanStack conventions.
+- Use PascalCase for new React component modules. Routes are declared explicitly in src/routes.tsx (React Router), not file-based.
 - Keep theme colors and visual treatments in src/styles.css with semantic tokens so the dark brand remains consistent.
